@@ -237,8 +237,8 @@ kar_marji = (
     if toplam_gelir != 0 else 0
 )
 
-siparis_sayisi = sales["SiparisNo"].nunique()
-
+# Her satır bir siparişi temsil ettiği için satır sayısını hesaplıyoruz.
+siparis_sayisi = len(sales)
 
 # TÜRKÇE SAYI FORMATLAMA
 
