@@ -150,8 +150,8 @@ st.markdown("""
 
 # VERİ YÜKLEME VE FİNANSAL HESAPLAMALAR
 
-# Temizlenmiş veri setimizi yüklüyoruz.
-df = pd.read_csv("data/processed/cleaned_orders.csv")
+# Dashboard için hazırladığımız veri setini yüklüyoruz.
+df = pd.read_csv("data/dashboard_data.csv")
 
 # Tarih sütununu tarih veri tipine dönüştürüyoruz.
 df["Tarih"] = pd.to_datetime(df["Tarih"])
