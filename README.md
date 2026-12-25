@@ -1,6 +1,6 @@
 # E-Ticaret Satış ve Kârlılık Analizi
 
-## Yönetici Özeti
+## Öne Çıkan Bulgular
 
 - 2025 yılı içerisinde teslim edilen 323 siparişten toplam 644.968,20 TL satış geliri ve 256.228,20 TL brüt kâr elde edilmiştir.
 - Spor kategorisi, 240.068,30 TL satış geliri ve 94.568,30 TL brüt kâr ile her iki göstergede de lider kategoridir.
@@ -59,7 +59,9 @@ Ham veri seti ve müşteri kimlik bilgileri içeren temizlenmiş veri dosyası r
 
 ## Veri Temizleme ve Ön İşleme
 
-Analiz öncesinde aşağıdaki işlemler gerçekleştirilmiştir:
+Veri temizleme işlemleri `notebooks/data_cleaning.ipynb` dosyasında gerçekleştirilmiştir.
+
+Analiz öncesinde aşağıdaki işlemler uygulanmıştır:
 
 - Veri tipleri ve eksik değerler kontrol edilmiştir.
 - Tekrar eden 12 kayıt kaldırılmıştır.
@@ -68,9 +70,14 @@ Analiz öncesinde aşağıdaki işlemler gerçekleştirilmiştir:
 - Şehir, müşteri adı, ürün kodu ve kategori alanlarındaki yazım farklılıkları standartlaştırılmıştır.
 - Ürün adedi tam sayı veri tipine dönüştürülmüştür.
 - Fiyat, maliyet ve indirim değerleri kontrol edilmiştir.
-- Finansal analiz kapsamında yalnızca teslim edilen siparişler değerlendirilmiştir.
+- Temizlenmiş veri seti CSV formatında kaydedilmiştir.
+- Dashboard için gerekli sütunlar seçilerek ayrı bir veri dosyası oluşturulmuştur.
+
+Finansal analiz aşamasında yalnızca teslim edilen siparişler değerlendirilmiştir.
 
 ## Finansal Metrikler
+
+Finansal hesaplamalar ve satış analizleri `notebooks/sales_analysis.ipynb` dosyasında gerçekleştirilmiştir.
 
 Analiz kapsamında dört temel finansal metrik hesaplanmıştır.
 
@@ -107,15 +114,25 @@ Nisan ayı ise satış geliri ve brüt kâr açısından yılın en düşük per
 
 ## Veri Görselleştirme
 
-Plotly kullanılarak kategori bazlı satış geliri, brüt kâr, brüt kâr marjı ve aylık finansal performans görselleştirilmiştir.
+Veri görselleştirme işlemleri `notebooks/data_visualization.ipynb` dosyasında Plotly kullanılarak gerçekleştirilmiştir.
 
-Grafikler, kategoriler arasındaki performans farklılıklarının ve dönemsel değişimlerin daha kolay yorumlanmasını sağlamaktadır.
+Proje kapsamında beş grafik oluşturulmuştur:
+
+1. Kategori Bazında Toplam Satış Geliri
+2. Kategori Bazında Toplam Brüt Kâr
+3. Kategori Bazında Brüt Kâr Marjı
+4. Toplam Brüt Kârın Kategorilere Göre Dağılımı
+5. Aylık Satış Geliri ve Brüt Kâr Değişimi
+
+Grafikler, ilgili finansal metrikler, başlıklar, uygun eksen etiketleri ve açıklayıcı yorumlarla sunulmuştur.
+
+Görselleştirme aşamasında finansal hesaplamalar tekrar yapılmamış, satış analizi notebook'unda üretilen kategori bazlı ve aylık analiz sonuçları kullanılmıştır.
 
 ## SQL Analizi
 
 Pandas ile gerçekleştirilen kategori bazlı satış ve kârlılık analizi, DuckDB kullanılarak SQL sorguları ile de gerçekleştirilmiştir.
 
-SQL analizi ayrı bir Jupyter Notebook içerisinde sunulmuştur.
+SQL analizi `notebooks/sql_analysis.ipynb` dosyasında sunulmuştur.
 
 ## Kullanılan Teknolojiler
 
@@ -131,16 +148,50 @@ SQL analizi ayrı bir Jupyter Notebook içerisinde sunulmuştur.
 
 ## Proje Dosyaları
 
-| Dosya                          | Açıklama                                          |
-| ------------------------------ | ------------------------------------------------- |
-| notebooks/sales_analysis.ipynb | Veri temizleme, finansal analiz ve görselleştirme |
-| notebooks/sql_analysis.ipynb   | DuckDB ile SQL analizi                            |
-| data/dashboard_data.csv        | Dashboard için hazırlanan veri seti               |
-| app.py                         | Streamlit dashboard uygulaması                    |
-| requirements.txt               | Dashboard kütüphane bağımlılıkları                |
-| pyproject.toml                 | Proje yapılandırması ve bağımlılıklar             |
-| uv.lock                        | Bağımlılık sürümlerinin kayıt dosyası             |
-| README.md                      | Proje dokümantasyonu                              |
+| Dosya                              | Açıklama                                                        |
+| ---------------------------------- | --------------------------------------------------------------- |
+| notebooks/data_cleaning.ipynb      | Veri okuma, inceleme, temizleme ve ön işleme                    |
+| notebooks/sales_analysis.ipynb     | Finansal hesaplamalar, kategori bazlı ve aylık satış analizleri |
+| notebooks/data_visualization.ipynb | Grafik oluşturma ve analiz sonuçlarının yorumlanması            |
+| notebooks/sql_analysis.ipynb       | DuckDB ile SQL analizi                                          |
+| data/dashboard_data.csv            | Dashboard için hazırlanan veri seti                             |
+| app.py                             | Streamlit dashboard uygulaması                                  |
+| requirements.txt                   | Dashboard kütüphane bağımlılıkları                              |
+| pyproject.toml                     | Proje yapılandırması ve bağımlılıklar                           |
+| uv.lock                            | Bağımlılık sürümlerinin kayıt dosyası                           |
+| README.md                          | Proje dokümantasyonu                                            |
+
+## Veri Akışı
+
+Proje, veri temizleme, finansal analiz ve görselleştirme olmak üzere üç temel aşamadan oluşmaktadır.
+
+### 1. Veri Temizleme
+
+`data_cleaning.ipynb`
+
+Ham Excel veri seti okunur, temizlenir ve aşağıdaki dosyalar oluşturulur:
+
+- `data/processed/cleaned_orders.csv`
+- `data/dashboard_data.csv`
+
+### 2. Satış ve Kârlılık Analizi
+
+`sales_analysis.ipynb`
+
+Temizlenmiş veri seti kullanılarak finansal metrikler, kategori bazlı analizler ve aylık performans hesaplamaları gerçekleştirilir.
+
+Analiz sonuçları aşağıdaki dosyalara kaydedilir:
+
+- `data/processed/kategori_analizi.csv`
+- `data/processed/aylik_analiz.csv`
+
+### 3. Veri Görselleştirme
+
+`data_visualization.ipynb`
+
+Kategori bazlı ve aylık analiz sonuçları okunarak grafikler oluşturulur ve yorumlanır.
+
+Bu yapı sayesinde veri temizleme, analiz ve görselleştirme işlemleri ayrı sorumluluklara sahip notebook'lar üzerinden yürütülmektedir.
 
 ## Kurulum ve Çalıştırma
 
@@ -162,13 +213,54 @@ Proje bağımlılıklarını yükleyin:
 uv sync
 ```
 
+### Notebook'ların Çalıştırılması
+
+Notebook'ların baştan çalıştırılabilmesi için paylaşılmayan ham veri dosyasına erişim gerekmektedir.
+
+Ham veri dosyası `data/raw/orders.xlsx` konumunda bulunmalıdır. Ayrıca analiz çıktılarının kaydedileceği `data/processed/` klasörü mevcut olmalıdır.
+
+Jupyter Notebook dosyaları proje ortamına ait Python kernel'i seçilerek aşağıdaki sırayla çalıştırılmalıdır:
+
+1. `notebooks/data_cleaning.ipynb`
+2. `notebooks/sales_analysis.ipynb`
+3. `notebooks/data_visualization.ipynb`
+
+SQL analizi, veri temizleme aşaması tamamlandıktan sonra `notebooks/sql_analysis.ipynb` üzerinden çalıştırılabilir.
+
+### Dashboard'un Çalıştırılması
+
 Streamlit uygulamasını çalıştırın:
 
 ```bash
 uv run python -m streamlit run app.py
 ```
 
-Notebook analizlerinin baştan çalıştırılabilmesi için paylaşılmayan ham veri dosyasına erişim gerekmektedir.
+Dashboard, repository içerisinde bulunan `data/dashboard_data.csv` dosyasını kullandığı için ham veri setine erişim olmadan da çalıştırılabilir.
+
+## Proje Yapısının İyileştirilmesi (Refactoring)
+
+Başlangıçta tek bir notebook içerisinde gerçekleştirilen veri temizleme, finansal analiz ve görselleştirme işlemleri, kodun okunabilirliğini ve sürdürülebilirliğini artırmak amacıyla üç ayrı notebook'a bölünmüştür.
+
+Bu iyileştirme kapsamında:
+
+- Veri temizleme, analiz ve görselleştirme işlemlerinin sorumlulukları ayrılmıştır.
+- Her notebook'ta yalnızca gerekli kütüphaneler kullanılmıştır.
+- Notebook'lar arasındaki veri aktarımı CSV dosyaları üzerinden sağlanmıştır.
+- Finansal hesaplamaların tekrar edilmesi önlenmiştir.
+- Projenin çalıştırılma sırası dokümante edilmiştir.
+
+İyileştirme sonrasında temel finansal göstergeler önceki analiz sonuçlarıyla karşılaştırılmıştır.
+
+| Kontrol                      | İyileştirme Öncesi | İyileştirme Sonrası |
+| ---------------------------- | -----------------: | ------------------: |
+| Teslim edilen sipariş sayısı |                323 |                 323 |
+| Toplam satış geliri          |      644.968,20 TL |       644.968,20 TL |
+| Toplam brüt kâr              |      256.228,20 TL |       256.228,20 TL |
+| Genel brüt kâr marjı         |             %39,73 |              %39,73 |
+
+Karşılaştırılan finansal göstergelerin değişmediği doğrulanmıştır.
+
+İyileştirme çalışmaları `refactor/notebook-structure` isimli ayrı bir Git branch'i üzerinde gerçekleştirilmiştir.
 
 ## Analizin Sınırlılıkları
 
